@@ -31,7 +31,7 @@ def grad(t: dict, gid: str = "g") -> str:
 
 PHRASES = [
     "pexi: steal or ripoff, from one photo",
-    "kore: cognitive load from EEG, in C++",
+    "gpu-backtester: 306M sims in 0.4 s",
     "nq-quant: backtests that refuse to lie",
 ]
 
@@ -119,6 +119,10 @@ def icon_box(inner: str) -> str:
 ICONS = {
     "pexi": '<path d="M14 30 L30 14 H46 V30 L30 46 Z" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/><circle cx="39" cy="21" r="3.5" fill="url(#g)"/>',
     "kore": '<path d="M8 32 H17 L21 20 L27 44 L33 14 L38 38 L42 28 H52" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>',
+    "gpu": ('<rect x="14" y="14" width="32" height="32" rx="5" fill="none" stroke="url(#g)" stroke-width="2.5"/>'
+            '<rect x="23" y="23" width="14" height="14" rx="2" fill="url(#g)"/>'
+            '<path d="M22 8 V14 M30 8 V14 M38 8 V14 M22 46 V52 M30 46 V52 M38 46 V52 M8 22 H14 M8 30 H14 M8 38 H14 M46 22 H52 M46 30 H52 M46 38 H52" '
+            'stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>'),
     "quant": ('<path d="M18 14 V46 M30 20 V42 M42 12 V36" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>'
               '<rect x="14" y="22" width="8" height="16" rx="1.5" fill="url(#g)"/><rect x="26" y="26" width="8" height="10" rx="1.5" fill="url(#g)"/>'
               '<rect x="38" y="16" width="8" height="14" rx="1.5" fill="url(#g)"/>'),
@@ -163,6 +167,19 @@ def visual(t: dict, key: str) -> str:
                      f'<animate attributeName="y" values="{base - lo};{base - hi};{base - lo}" dur="3s" repeatCount="indefinite"/></rect>'
                      f'<text x="{bx + 9}" y="{base + 16}" text-anchor="middle" font-family="{FONT}" font-size="13" fill="{t["soft"]}">{label}</text>')
         return frame + lines + bars
+    if key == "gpu":
+        # The same sweep timed on CPU and GPU, bars drawn to scale (16.9 s vs 0.4 s).
+        rows = [("16-thread CPU", "16.9 s", 160, t["muted"]), ("GPU (HIP)", "0.4 s", 4, None)]
+        out = frame
+        for i, (label, val, w_, col) in enumerate(rows):
+            by = y + 30 + i * 48
+            fill = col or "url(#g)"
+            out += (f'<text x="{x + 14}" y="{by}" font-family="{FONT}" font-size="12.5" fill="{t["soft"]}">{label}</text>'
+                    f'<rect x="{x + 14}" y="{by + 8}" width="{w_}" height="14" rx="3" fill="{fill}">'
+                    f'<animate attributeName="width" values="0;{w_};{w_}" keyTimes="0;{.7 if i == 0 else .02};1" dur="4s" repeatCount="indefinite"/></rect>'
+                    f'<text x="{x + 188}" y="{by}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["muted"]}">{val}</text>')
+        out += f'<text x="{x + 188}" y="{y + 116}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{t["muted"]}">bit-identical</text>'
+        return out
     if key == "quant":
         # Candles with a bootstrap confidence band.
         candles = ""
@@ -208,6 +225,12 @@ CARDS = {
                         "called from Flutter over Dart FFI."],
                  stat="361 tests · parity-checked against Dart",
                  chips=["C++17", "DSP", "Dart FFI", "Flutter"]),
+    "gpu": dict(title="gpu-backtester", tag="C++20 / HIP GPU engine",
+                pitch=["Sweeps 152,064 strategy variants over",
+                       "2,013 trading days on the GPU, and the",
+                       "result matches the CPU bit for bit."],
+                stat="306M sims in 0.34-0.45 s · 40-50x CPU",
+                chips=["C++20", "HIP", "GPU kernels", "CMake"]),
     "quant": dict(title="nq-quant", tag="Backtester that won't fool itself",
                   pitch=["Look-ahead-free Nasdaq futures backtests:",
                          "pessimistic fills, bootstrap CIs and a",
@@ -247,7 +270,7 @@ def card(t: dict, key: str) -> str:
 ALSO = [
     ("AI Cultural Translator", "An arrival companion for newcomers to Canada.", "Next.js · Vercel · live"),
     ("Slash", "A trading mentor that coaches by a written rulebook.", "Electron · Claude · NQ futures"),
-    ("128Tick Server Simulation", "Heap vs contiguous memory under a 128-tick budget.", "C++17 · CMake · std::chrono"),
+    ("KORE", "C++ DSP core for a cognitive-load EEG wearable.", "C++17 · Dart FFI · Flutter"),
     ("SmartCV · QMIND", "Co-led 5 people on an LLM resume pipeline.", "Python · FastAPI · CUCAI 2026"),
 ]
 

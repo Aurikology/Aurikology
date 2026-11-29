@@ -11,14 +11,14 @@
 
 <p align="center">
   <a href="https://github.com/Aurikology/shin"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pexi-dark.svg"><img alt="Pexi: steal or ripoff, from one photo" src="assets/card-pexi-light.svg" width="49%"></picture></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-kore-dark.svg"><img alt="KORE: cognitive load from EEG, C++ DSP core (private repo)" src="assets/card-kore-light.svg" width="49%"></picture>
+  <a href="https://github.com/Aurikology/gpu-backtester"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gpu-dark.svg"><img alt="gpu-backtester: 306M strategy simulations in under half a second, C++20 and HIP" src="assets/card-gpu-light.svg" width="49%"></picture></a>
   <a href="https://github.com/Aurikology/nq-quant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-quant-dark.svg"><img alt="nq-quant: a futures backtester that won't fool itself" src="assets/card-quant-light.svg" width="49%"></picture></a>
   <a href="https://github.com/Aurikology/solgraph"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-solgraph-dark.svg"><img alt="SolGraph: read-only Solana AI assistant" src="assets/card-solgraph-light.svg" width="49%"></picture></a>
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/also-dark.svg">
-  <img alt="Also built: AI Cultural Translator, Slash, 128Tick Server Simulation, SmartCV at QMIND" src="assets/also-light.svg" width="100%">
+  <img alt="Also built: AI Cultural Translator, Slash, KORE, SmartCV at QMIND" src="assets/also-light.svg" width="100%">
 </picture>
 
 <picture>
