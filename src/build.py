@@ -268,6 +268,8 @@ def card(t: dict, key: str) -> str:
 # --------------------------------------------------------------------------- also built
 
 ALSO = [
+    ("Tab Leveler (public)", "Chrome extension: C++ loudness DSP compiled to WASM.", "BS.1770 meter · WASM = native, bit for bit"),
+    ("128Tick (public)", "Game-server tick benchmark: slot-map pool vs heap.", "C++17 · 1.29x at 530k entities · ASan CI"),
     ("AI Cultural Translator", "An arrival companion for newcomers to Canada.", "Next.js · Vercel · live"),
     ("Slash", "A trading mentor that coaches by a written rulebook.", "Electron · Claude · NQ futures"),
     ("KORE", "C++ DSP core for a cognitive-load EEG wearable.", "C++17 · Dart FFI · Flutter"),
@@ -276,7 +278,7 @@ ALSO = [
 
 
 def also(t: dict) -> str:
-    W, H = 1200, 400
+    W, H = 1200, 70 + 160 * ((len(ALSO) + 1) // 2)
     tiles = ""
     for i, (name, line, hl) in enumerate(ALSO):
         x, y = 24 + (i % 2) * 588, 70 + (i // 2) * 160
