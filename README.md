@@ -21,7 +21,7 @@
   <img alt="Also built: Tab Leveler, 128Tick, AI Cultural Translator, Slash, KORE, SmartCV at QMIND" src="assets/also-light.svg" width="100%">
 </picture>
 
-<p align="center"><b>Public:</b> <a href="https://github.com/Aurikology/tab-leveler">tab-leveler</a> · <a href="https://github.com/Aurikology/128Tick-Server-Simulation">128Tick-Server-Simulation</a> · <a href="https://github.com/Aurikology/solgraph">solgraph</a> · <a href="https://github.com/Aurikology/gpu-backtester">gpu-backtester</a> · <a href="https://github.com/Aurikology/nq-quant">nq-quant</a> · <a href="https://github.com/Aurikology/shin">shin (Pexi)</a></p>
+<p align="center"><b>Public:</b> <a href="https://github.com/Aurikology/tab-leveler">tab-leveler</a> (<a href="https://aurikology.github.io/tab-leveler/">live demo</a>) · <a href="https://github.com/Aurikology/128Tick-Server-Simulation">128Tick-Server-Simulation</a> · <a href="https://github.com/Aurikology/solgraph">solgraph</a> · <a href="https://github.com/Aurikology/gpu-backtester">gpu-backtester</a> · <a href="https://github.com/Aurikology/nq-quant">nq-quant</a> · <a href="https://github.com/Aurikology/shin">shin (Pexi)</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aurikology/Aurikology/output/stats-dark.svg">
